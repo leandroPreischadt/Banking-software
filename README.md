@@ -1,23 +1,23 @@
 # Banking-software
 
-Pequeno sistema bancário em Python executado no terminal. O programa permite criar uma conta, consultar saldo, fazer depósitos e fazer saques por meio de um menu interativo.
+A small Python banking system that runs in the terminal. The program allows you to create an account, check the balance, make deposits, and make withdrawals through an interactive menu.
 
-## Funcionalidades
+## Features
 
-- Criar a primeira conta automaticamente ao escolher a opção de saldo
-- Consultar saldo de uma conta existente
-- Depositar valores em uma conta
-- Sacar valores de uma conta
-- Sair do programa
+- Automatically create the first account when choosing the balance option
+- Check the balance of an existing account
+- Deposit money into an account
+- Withdraw money from an account
+- Exit the program
 
-## Como funciona
+## How It Works
 
-O script mantém as contas em um dicionário chamado `accounts`, onde:
+The script stores the accounts in a dictionary called `accounts`, where:
 
-- a chave é o nome da conta
-- o valor é o saldo disponível
+- the key is the account name
+- the value is the available balance
 
-Exemplo:
+Example:
 
 ```python
 accounts = {
@@ -27,81 +27,81 @@ accounts = {
 
 ## Menu
 
-Ao executar o programa, o usuário vê estas opções:
+When the program runs, the user sees these options:
 
 1. Show Balance
 2. Deposit
 3. WithDraw
 4. Quit
 
-## Requisitos
+## Requirements
 
-- Python 3.10 ou superior
-- Terminal compatível com o comando `clear`  
-  - Em Linux e macOS funciona normalmente
-  - No Windows, torna-se necessário trocar por `cls`
+- Python 3.10 or higher
+- A terminal that supports the `clear` command
+  - It works normally on Linux and macOS
+  - On Windows, it is necessary to replace it with `cls`
 
-## Como executar
+## How to Run
 
-1. Salve o código em um arquivo `.py`
-2. Abra o terminal na pasta do projeto
-3. Execute:
-
-```bash
-python nome_do_arquivo.py
-```
-
-Se o seu sistema usar `python3`, use:
+1. Save the code in a `.py` file
+2. Open the terminal in the project folder
+3. Run:
 
 ```bash
-python3 nome_do_arquivo.py
+python your_file_name.py
 ```
 
-## Estrutura das funções
+If your system uses `python3`, use:
+
+```bash
+python3 your_file_name.py
+```
+
+## Function Structure
 
 ### `menu()`
 
-Exibe o menu principal e controla a navegação entre as opções.
+Displays the main menu and controls navigation between options.
 
 ### `show_balance()`
 
-Mostra o saldo de uma conta existente.  
-Se ainda não existir nenhuma conta, o programa pede para registrar a primeira.
+Shows the balance of an existing account.  
+If there are no accounts yet, the program asks the user to register the first one.
 
 ### `deposit(accounts=accounts)`
 
-Solicita uma conta e um valor para depósito, depois soma esse valor ao saldo.
+Asks for an account and a deposit amount, then adds that amount to the balance.
 
 ### `withdraw(accounts=accounts)`
 
-Solicita uma conta e um valor para saque, depois subtrai esse valor do saldo.
+Asks for an account and a withdrawal amount, then subtracts that amount from the balance.
 
 ### `main()`
 
-Função de entrada do programa, responsável por iniciar o menu.
+Program entry function responsible for starting the menu.
 
-## Validação de dados
+## Input Validation
 
-O programa tenta evitar entradas inválidas com:
+The program tries to avoid invalid inputs with:
 
-- `try/except` para valores numéricos
-- validação do nome da conta
-- verificação de opção entre `1` e `4`
+- `try/except` for numeric values
+- account name validation
+- option checking between `1` and `4`
 
-## Observações
+## Notes
 
-- O programa não salva os dados em arquivo, então as contas são perdidas ao fechar a execução.
-- Para que o script rode corretamente como programa principal, o bloco final deve ser:
+- The program does not save data to a file, so the accounts are lost when the program closes.
+- For the script to run correctly as the main program, the final block should be:
 
 ```python
 if __name__ == "__main__":
     main()
 ```
 
-## Próximos passos possíveis
+## Possible Next Steps
 
-- Salvar contas em arquivo JSON
-- Criar transferência entre contas
-- Permitir remover conta
-- Corrigir o fluxo de saque e depósito para tratar melhor contas inexistentes
+- Save accounts in a JSON file
+- Create transfers between accounts
+- Allow account deletion
+- Improve the withdrawal and deposit flow to handle missing accounts better
 
